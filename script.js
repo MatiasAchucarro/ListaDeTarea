@@ -29,10 +29,11 @@ const agregarTarea = (tarea, id, realizado, eliminado) => {
   const LINE = realizado ? lineThrough : "";
   const elemento = ` <li id="elemento"> 
                  <i class="fa-sharp fa-regular ${REALIZADO}" data="realizado"id="${id}"></i>  
-                  <p class="text ${LINE}" > ${tarea} </p> 
+                  <p class="text ${LINE}" ></p> 
                  <i class="fa-sharp fa-solid fa-trash" data="eliminado" id="${id}"></i>
                     </li>`;
   lista.insertAdjacentHTML("beforeend", elemento);
+  lista.lastElementChild.querySelector(".text").textContent = tarea;
 };
 
 //Fucion de tarea Realizada
@@ -89,7 +90,7 @@ document.addEventListener("keyup", (event) => {
 
 lista.addEventListener("click", (event) => {
   const element = event.target;
-  const elementData = element.attributes.data.value;
+  const elementData = element.getAttribute("data");
 
   if (elementData === "realizado") {
     tareRealizada(element);
